@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        # skip torch/open-clip on CI — the embedder tests are optional and
+        # pulling torch adds ~2GB. Install only what the core tests touch.
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy opencv-python-headless pillow jinja2 typer rich pydantic pytest
+      - name: Test
+        run: pytest -q

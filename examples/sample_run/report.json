@@ -1,0 +1,68 @@
+{
+  "baseline_dir": "examples/baseline",
+  "monitor_dir": "examples/monitor",
+  "n_baseline": 12,
+  "n_monitor": 12,
+  "embedder": null,
+  "metrics": [
+    {
+      "name": "brightness",
+      "baseline": 57.03,
+      "monitor": 34.1807,
+      "delta": 22.8493,
+      "threshold": 25.0,
+      "breached": false
+    },
+    {
+      "name": "sharpness_pct",
+      "baseline": 228.3325,
+      "monitor": 1.6335,
+      "delta": 0.9928,
+      "threshold": 0.3,
+      "breached": true
+    },
+    {
+      "name": "hsv_hist_chi2",
+      "baseline": 0.0,
+      "monitor": 0.0595,
+      "delta": 0.0595,
+      "threshold": 0.35,
+      "breached": false
+    }
+  ],
+  "alerts": [
+    "sharpness_pct:delta=0.9928>=th=0.3000",
+    "class_recall_drop:circle:-1.000",
+    "class_recall_drop:object:-0.333"
+  ],
+  "accuracy": {
+    "baseline": {
+      "object": {
+        "name": "object",
+        "support": 9,
+        "recall": 1.0
+      },
+      "circle": {
+        "name": "circle",
+        "support": 5,
+        "recall": 1.0
+      }
+    },
+    "monitor": {
+      "object": {
+        "name": "object",
+        "support": 9,
+        "recall": 0.6666666666666666
+      },
+      "circle": {
+        "name": "circle",
+        "support": 5,
+        "recall": 0.0
+      }
+    },
+    "delta_recall": {
+      "circle": -1.0,
+      "object": -0.33333333333333337
+    }
+  }
+}

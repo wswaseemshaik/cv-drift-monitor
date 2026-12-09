@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cv-drift-monitor · report</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --border: #262a33;
+    --text: #e6e8ed; --muted: #8a8f9c; --accent: #5fb8ff; --ok: #7cd992; --bad: #ff6e6e;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, system-ui, sans-serif;
+         margin: 0; padding: 40px; line-height: 1.5; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 30px; }
+  .meta code { color: var(--accent); }
+  .alerts { background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+            padding: 16px 20px; margin-bottom: 24px; }
+  .alerts h2 { color: var(--bad); font-size: 14px; margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .alerts.none h2 { color: var(--ok); }
+  .alerts ul { margin: 0; padding-left: 20px; }
+  .alerts li { font-family: 'SF Mono', Menlo, monospace; font-size: 13px; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--border);
+          border-radius: 8px; overflow: hidden; margin-bottom: 24px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
+           font-size: 13px; }
+  th { background: #11141a; color: var(--muted); font-weight: 600; text-transform: uppercase;
+       font-size: 11px; letter-spacing: 1px; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-family: 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); font-weight: 600; }
+  h2.section { font-size: 15px; color: var(--accent); margin: 20px 0 10px; text-transform: uppercase;
+               letter-spacing: 1.5px; }
+</style>
+</head>
+<body>
+  <h1>cv-drift-monitor · drift report</h1>
+  <div class="meta">
+    baseline: <code>examples/baseline</code> (12 frames) ·
+    monitor: <code>examples/monitor</code> (12 frames) ·
+    embedder: <code>none</code>
+  </div>
+
+  <div class="alerts ">
+    <h2>3 alert(s)</h2>
+    
+    <ul>
+      <li>sharpness_pct:delta=0.9928>=th=0.3000</li><li>class_recall_drop:circle:-1.000</li><li>class_recall_drop:object:-0.333</li>
+    </ul>
+    
+  </div>
+
+  <h2 class="section">metrics</h2>
+  <table>
+    <tr><th>Metric</th><th>Baseline</th><th>Monitor</th><th>Delta</th><th>Threshold</th><th>Status</th></tr>
+    
+    <tr>
+      <td>brightness</td>
+      <td class="num">57.0300</td>
+      <td class="num">34.1807</td>
+      <td class="num">22.8493</td>
+      <td class="num">25.0000</td>
+      <td class="ok">
+        ok
+      </td>
+    </tr>
+    
+    <tr>
+      <td>sharpness_pct</td>
+      <td class="num">228.3325</td>
+      <td class="num">1.6335</td>
+      <td class="num">0.9928</td>
+      <td class="num">0.3000</td>
+      <td class="bad">
+        BREACH
+      </td>
+    </tr>
+    
+    <tr>
+      <td>hsv_hist_chi2</td>
+      <td class="num">0.0000</td>
+      <td class="num">0.0595</td>
+      <td class="num">0.0595</td>
+      <td class="num">0.3500</td>
+      <td class="ok">
+        ok
+      </td>
+    </tr>
+    
+  </table>
+
+  
+  <h2 class="section">per-class accuracy</h2>
+  <table>
+    <tr><th>Class</th><th>Baseline support</th><th>Baseline recall</th>
+        <th>Monitor support</th><th>Monitor recall</th><th>Δ recall</th></tr>
+    
+    
+    
+    <tr>
+      <td>circle</td>
+      <td class="num">5</td>
+      <td class="num">1.000</td>
+      <td class="num">5</td>
+      <td class="num">0.000</td>
+      <td class="num bad">
+        -1.000
+      </td>
+    </tr>
+    
+    
+    
+    <tr>
+      <td>object</td>
+      <td class="num">9</td>
+      <td class="num">1.000</td>
+      <td class="num">9</td>
+      <td class="num">0.667</td>
+      <td class="num bad">
+        -0.333
+      </td>
+    </tr>
+    
+  </table>
+  
+</body>
+</html>

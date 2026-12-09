@@ -1,0 +1,14 @@
+{
+  "frame_000.jpg": {"pred": ["object"], "true": ["object"]},
+  "frame_001.jpg": {"pred": ["object"], "true": ["object"]},
+  "frame_002.jpg": {"pred": ["circle", "object"], "true": ["circle", "object"]},
+  "frame_003.jpg": {"pred": ["object"], "true": ["object"]},
+  "frame_004.jpg": {"pred": ["circle"], "true": ["circle"]},
+  "frame_005.jpg": {"pred": ["object"], "true": ["object"]},
+  "frame_006.jpg": {"pred": ["circle", "object"], "true": ["circle", "object"]},
+  "frame_007.jpg": {"pred": ["object"], "true": ["object"]},
+  "frame_008.jpg": {"pred": ["circle"], "true": ["circle"]},
+  "frame_009.jpg": {"pred": ["object"], "true": ["object"]},
+  "frame_010.jpg": {"pred": ["circle"], "true": ["circle"]},
+  "frame_011.jpg": {"pred": ["object"], "true": ["object"]}
+}
